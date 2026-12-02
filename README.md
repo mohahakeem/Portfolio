@@ -32,8 +32,8 @@ The deployment configuration keeps the existing MongoDB records and Cloudinary U
 
 1. Import the repository in Vercel and set the project root to `client`.
 2. Use `npm run build` as the build command and `dist` as the output directory.
-3. Set `VITE_API_URL` to the backend's public API URL, including `/api` (for example, `https://api.example.com/api`). This is a public URL, not a secret.
-4. The `client/vercel.json` rewrite supports direct navigation to React Router routes such as `/admin/login`.
+3. Production API requests use the same-origin `/api` path, which `client/vercel.json` proxies to `https://portfolio-tlfq.onrender.com/api`. If your Render service has a different URL, update that rewrite. Do not set `VITE_API_URL` for the production Vercel build; direct cross-site API requests can lose the admin session when browsers block third-party cookies.
+4. The `client/vercel.json` rewrites support API requests and direct navigation to React Router routes such as `/admin/login`.
 
 ### Render API
 
@@ -46,7 +46,7 @@ The root `render.yaml` defines a Render Node web service rooted at `server`, wit
 - `ADMIN_EMAIL` and `ADMIN_PASSWORD` — needed only if you must create/update an admin with `npm run seed:admin --prefix server`.
 - `SESSION_COOKIE_SAME_SITE` — `none` is configured for separate Vercel/Render hostnames. If the frontend and API use custom domains under the same site, `lax` is preferable. Keep HTTPS enabled.
 
-Browsers may block third-party cookies between the default `vercel.app` and `onrender.com` domains. For reliable admin sessions, use frontend and API custom domains under the same registrable domain (for example, `portfolio.example.com` and `api.example.com`), then set `SESSION_COOKIE_SAME_SITE=lax` and test sign-in in the target browsers.
+The Vercel API proxy keeps admin session requests on the frontend origin, avoiding third-party-cookie blocking between the default `vercel.app` and `onrender.com` domains. Alternatively, use frontend and API custom domains under the same registrable domain (for example, `portfolio.example.com` and `api.example.com`), then set `SESSION_COOKIE_SAME_SITE=lax` and test sign-in in the target browsers.
 
 Do not set Cloudinary credentials as Vercel variables. Rotate any credentials that have been exposed, then enter the replacement only in the backend host's secret environment.
 
