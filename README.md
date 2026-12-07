@@ -36,7 +36,7 @@ Clone the repository:
 
 ```bash
 git clone git@github.com:mohahakeem/Portfolio.git
-cd personal-portfolio
+cd portfolio
 ```
 
 Install the project dependencies:
