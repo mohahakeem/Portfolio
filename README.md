@@ -35,7 +35,7 @@ To run the project locally, make sure you have the following installed:
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/personal-portfolio.git
+git clone git@github.com:mohahakeem/Portfolio.git
 cd personal-portfolio
 ```
 
