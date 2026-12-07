@@ -3,19 +3,53 @@ import { motion as Motion } from 'framer-motion';
 import {
   ArrowDownRight,
   ArrowUpRight,
+  Blocks,
+  Bot,
+  Boxes,
+  Brain,
   BriefcaseBusiness,
+  Camera,
   CheckCircle2,
+  Clipboard,
+  Cloud,
+  Code,
   Code2,
+  CodeXml,
+  Cpu,
+  Database,
   ExternalLink,
   FileText,
   Github,
+  Globe,
+  GraduationCap,
+  Heart,
+  Image,
+  Layers,
   Linkedin,
+  Lightbulb,
+  LockKeyhole,
   Mail,
   MapPin,
+  MessageSquare,
+  Monitor,
+  Network,
+  Palette,
+  PenTool,
+  Rocket,
+  Search,
+  Server,
   Send,
+  Shield,
   ShieldCheck,
+  ShoppingCart,
   Sparkles,
+  Star,
+  Smartphone,
+  Settings,
+  Terminal,
+  Workflow,
   Wrench,
+  Zap,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import SectionHeading from '../components/SectionHeading.jsx';
@@ -23,6 +57,57 @@ import DocumentActions, { getDocumentActionUrl } from '../components/DocumentAct
 import { PublicFooter, PublicHeader } from '../components/PublicLayout.jsx';
 import api, { getErrorMessage } from '../services/api.js';
 import { formatDate } from '../utils/resources.js';
+
+const lucideIconsByName = {
+  blocks: Blocks,
+  bot: Bot,
+  boxes: Boxes,
+  brain: Brain,
+  briefcasebusiness: BriefcaseBusiness,
+  camera: Camera,
+  clipboard: Clipboard,
+  cloud: Cloud,
+  code: Code,
+  code2: Code2,
+  codexml: CodeXml,
+  cpu: Cpu,
+  database: Database,
+  globe: Globe,
+  graduationcap: GraduationCap,
+  heart: Heart,
+  image: Image,
+  layers: Layers,
+  lightbulb: Lightbulb,
+  lockkeyhole: LockKeyhole,
+  mail: Mail,
+  message: MessageSquare,
+  messagesquare: MessageSquare,
+  monitor: Monitor,
+  network: Network,
+  palette: Palette,
+  pentool: PenTool,
+  rocket: Rocket,
+  search: Search,
+  server: Server,
+  shield: Shield,
+  shoppingcart: ShoppingCart,
+  sparkles: Sparkles,
+  star: Star,
+  smartphone: Smartphone,
+  terminal: Terminal,
+  workflow: Workflow,
+  wrench: Wrench,
+  settings: Settings,
+  zap: Zap,
+};
+
+function getLucideIcon(name, fallback) {
+  if (typeof name !== 'string' || !name.trim()) return fallback;
+  const normalizedName = name.replace(/[^a-z\d]/gi, '').toLowerCase();
+  return Object.prototype.hasOwnProperty.call(lucideIconsByName, normalizedName)
+    ? lucideIconsByName[normalizedName]
+    : fallback;
+}
 
 const initialPortfolio = {
   profile: {},
@@ -52,6 +137,30 @@ function Reveal({ children, className = '' }) {
 
 function EmptyNote({ children }) {
   return <p className="empty-note">{children}</p>;
+}
+
+function AcknowledgementPortrait({ name, photograph }) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  if (!photograph || imageFailed) {
+    return (
+      <div className="ack-photo-fallback" role="img" aria-label={`${name} portrait unavailable`}>
+        <span aria-hidden="true">{name.split(/\s+/).map((part) => part[0]).slice(0, 2).join('')}</span>
+        <small>PORTRAIT UNAVAILABLE</small>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      className="ack-photo"
+      src={photograph}
+      alt={`${name} portrait`}
+      loading="lazy"
+      decoding="async"
+      onError={() => setImageFailed(true)}
+    />
+  );
 }
 
 function CertificateMedia({ item }) {
@@ -227,7 +336,7 @@ export default function PublicHome() {
                 )}
               </div>
               <div className="portrait-caption">
-                <span>01 — PROFESSIONAL PORTFOLIO</span>
+                <span>PROFESSIONAL PORTFOLIO</span>
                 <ArrowDownRight size={18} />
               </div>
               <div className="hero-orbit orbit-one" />
@@ -237,16 +346,15 @@ export default function PublicHome() {
           <div className="hero-bottom">
             <span>SCROLL TO EXPLORE</span>
             <span className="hero-bottom-line" />
-            <span>01 / 06</span>
           </div>
         </section>
 
         <section className="about-section section-pad" id="about">
           <div className="section-index">
-            01 <span>—</span> A LITTLE ABOUT ME
+            A LITTLE ABOUT ME
           </div>
           <div className="about-layout">
-            <SectionHeading eyebrow="ABOUT" title="Curiosity, craft & a constant drive to learn." />
+            <SectionHeading title="Curiosity, craft & a constant drive to learn."/>
             <Reveal className="about-copy">
               {profile.biography && <p className="about-lead">{profile.biography}</p>}
               <div className="about-details">
@@ -282,13 +390,20 @@ export default function PublicHome() {
                 <Reveal className="skill-group" key={group}>
                   <h3>{group}</h3>
                   <div className="skill-list">
-                    {skills.map((skill) => (
-                      <span className="skill-pill" key={skill._id || skill.name} title={skill.icon || undefined}>
-                        {skill.icon?.startsWith('http') ? <img src={skill.icon} alt="" /> : <Sparkles size={14} />}
-                        {skill.name}
-                        {skill.proficiency && <small>{skill.proficiency}</small>}
-                      </span>
-                    ))}
+                    {skills.map((skill) => {
+                      const Icon = getLucideIcon(skill.icon, Sparkles);
+                      return (
+                        <span className="skill-pill" key={skill._id || skill.name} title={skill.icon || undefined}>
+                          {skill.icon?.startsWith('http') ? (
+                            <img src={skill.icon} alt="" />
+                          ) : (
+                            <Icon size={14} />
+                          )}
+                          {skill.name}
+                          {skill.proficiency && <small>{skill.proficiency}</small>}
+                        </span>
+                      );
+                    })}
                   </div>
                 </Reveal>
               ))}
@@ -306,19 +421,22 @@ export default function PublicHome() {
             <EmptyNote>Services will appear here once they are added and published.</EmptyNote>
           ) : (
             <div className="service-grid">
-              {portfolio.services.map((service, index) => (
-                <Reveal className="service-card" key={service._id || service.title}>
-                  <span className="service-number">0{index + 1}</span>
-                  {service.icon?.startsWith('http') ? (
-                    <img className="service-icon-image" src={service.icon} alt="" />
-                  ) : (
-                    <Wrench size={20} className="service-icon" />
-                  )}
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                  <ArrowUpRight size={19} className="service-arrow" />
-                </Reveal>
-              ))}
+              {portfolio.services.map((service, index) => {
+                const Icon = getLucideIcon(service.icon, Wrench);
+                return (
+                  <Reveal className="service-card" key={service._id || service.title}>
+                    <span className="service-number">0{index + 1}</span>
+                    {service.icon?.startsWith('http') ? (
+                      <img className="service-icon-image" src={service.icon} alt="" />
+                    ) : (
+                      <Icon size={20} className="service-icon" />
+                    )}
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                    <ArrowUpRight size={19} className="service-arrow" />
+                  </Reveal>
+                );
+              })}
             </div>
           )}
         </section>
@@ -454,6 +572,9 @@ export default function PublicHome() {
                   {portfolio.education.map((item) => (
                     <article className="timeline-item" key={item._id || item.qualification}>
                       <span className="timeline-dot" />
+                      {item.logo && (
+                        <img className="timeline-logo" src={item.logo} alt={`${item.institution} logo`} loading="lazy" />
+                      )}
                       <span className="timeline-date">
                         {item.startDate || ''}
                         {item.startDate && ' — '}
@@ -522,16 +643,16 @@ export default function PublicHome() {
             <div className="ack-grid">
               {portfolio.acknowledgements.map((item) => (
                 <article className="ack-card" key={item._id || item.name}>
-                  {item.photograph && (
-                    <img className="ack-photo" src={item.photograph} alt={item.name} loading="lazy" />
-                  )}
-                  <span className="ack-quote">“</span>
-                  <p className="ack-message">{item.appreciation}</p>
-                  {item.contribution && <p className="ack-contribution">{item.contribution}</p>}
+                  <div className="ack-photo-frame">
+                    <AcknowledgementPortrait name={item.name} photograph={item.photograph} />
+                  </div>
                   <div className="ack-person">
                     <strong>{item.name}</strong>
                     <span>{[item.relationship, item.organization].filter(Boolean).join(' · ')}</span>
                   </div>
+                  <span className="ack-quote" aria-hidden="true">“</span>
+                  <p className="ack-message">{item.appreciation}</p>
+                  {item.contribution && <p className="ack-contribution">{item.contribution}</p>}
                   {item.link && (
                     <a href={item.link} target="_blank" rel="noreferrer" className="ack-link">
                       Connect <ArrowUpRight size={14} />

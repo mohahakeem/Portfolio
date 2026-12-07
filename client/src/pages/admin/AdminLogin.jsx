@@ -60,9 +60,9 @@ export default function AdminLogin() {
             {busy ? 'Signing in…' : 'Sign in'} <ArrowLeft className="login-arrow" size={16} />
           </button>
         </form>
-        <small>Admin access is created with the server’s secure seed command.</small>
+        <small>For authorised person only</small>
       </div>
-      <span className="login-footer">A considered space for your work.</span>
+      <span className="login-footer">A secure space to manage your portfolio, projects and professional presence.</span>
     </main>
   );
 }

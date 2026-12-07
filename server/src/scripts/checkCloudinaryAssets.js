@@ -35,7 +35,7 @@ async function checkAssets(apiBaseValue) {
     ['settings', SiteSettings, { logo: 'image' }],
     ['projects', contentModels.projects, { coverImage: 'image', images: 'image' }],
     ['experience', contentModels.experience, { logo: 'image' }],
-    ['education', contentModels.education, { documentUrl: 'document' }],
+    ['education', contentModels.education, { logo: 'image', documentUrl: 'document' }],
     ['certifications', contentModels.certifications, { image: 'document' }],
     ['acknowledgements', contentModels.acknowledgements, { photograph: 'image' }],
     ['skills', contentModels.skills, { icon: 'image' }],

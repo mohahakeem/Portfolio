@@ -30,7 +30,11 @@ export const resourceDefinitions = {
     fields: [
       { name: 'name', label: 'Skill name', required: true },
       { name: 'category', label: 'Category', required: true, placeholder: 'Frontend Development' },
-      { name: 'icon', label: 'Icon name or image URL' },
+      {
+        name: 'icon',
+        label: 'Lucide icon name or image URL',
+        placeholder: 'e.g. Code, CodeXml, Sparkles, code-xml',
+      },
       { name: 'proficiency', label: 'Optional proficiency note' },
       { name: 'order', label: 'Display order', type: 'number' },
       { name: 'published', label: 'Published', type: 'checkbox' },
@@ -42,7 +46,11 @@ export const resourceDefinitions = {
     fields: [
       { name: 'title', label: 'Service title', required: true },
       { name: 'description', label: 'Description', type: 'textarea', required: true },
-      { name: 'icon', label: 'Icon name or image URL' },
+      {
+        name: 'icon',
+        label: 'Lucide icon name or image URL',
+        placeholder: 'e.g. Wrench, Code, Sparkles, code-xml',
+      },
       { name: 'order', label: 'Display order', type: 'number' },
       { name: 'published', label: 'Published', type: 'checkbox' },
     ],
@@ -90,6 +98,7 @@ export const resourceDefinitions = {
       { name: 'startDate', label: 'Start date' },
       { name: 'graduationDate', label: 'Graduation date' },
       { name: 'description', label: 'Description', type: 'textarea' },
+      { name: 'logo', label: 'University logo', type: 'upload', accept: 'image/*' },
       { name: 'documentUrl', label: 'Supporting document', type: 'upload', accept: '.pdf,image/*' },
       { name: 'order', label: 'Display order', type: 'number' },
       { name: 'published', label: 'Published', type: 'checkbox' },

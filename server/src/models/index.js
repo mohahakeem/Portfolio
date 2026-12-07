@@ -52,6 +52,7 @@ const modelDefinitions = {
     startDate: { type: String, trim: true, maxlength: 40 },
     graduationDate: { type: String, trim: true, maxlength: 40 },
     description: { type: String, trim: true, maxlength: 3000 },
+    logo: { type: String, trim: true, maxlength: 1000 },
     documentUrl: { type: String, trim: true, maxlength: 1000 },
     ...commonFields,
   },
