@@ -1,71 +1,201 @@
-# Personal portfolio and CMS
+# Personal Portfolio Website
 
-A React/Vite portfolio backed by an Express API and MongoDB. Public content is loaded from the API; administrators can manage portfolio content, messages, profile details, and site settings from `/admin`.
+This is my personal portfolio website, built to showcase my background, skills, projects, education and professional experience.
 
-## Requirements
+The website also includes an admin dashboard where I can update portfolio content, manage messages, upload documents and maintain my profile without editing the code every time.
+
+## Built With
+
+**Frontend**
+- React
+- Vite
+- Tailwind CSS
+
+**Backend**
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+
+**Other Services**
+- Cloudinary for image and document storage
+- Vercel for frontend hosting
+- Render for backend hosting
+
+## Getting Started
+
+To run the project locally, make sure you have the following installed:
 
 - Node.js 20.19+ or 22.12+
-- MongoDB (local or hosted)
-- Cloudinary account for media uploads (optional until uploads are needed)
+- MongoDB (local installation or MongoDB Atlas)
+- A Cloudinary account (required for media uploads)
 
-## Setup
+### Installation
 
-1. Copy `.env.example` to `server/.env` and set `MONGODB_URI`, a long random `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`.
-2. Install dependencies from the repository root with `npm install`, `npm install --prefix client`, and `npm install --prefix server`.
-3. Create the initial admin account with `npm run seed:admin`.
-4. Start the API and frontend with `npm run dev`.
-5. Visit `http://localhost:5173` and sign in at `/admin/login`.
+Clone the repository:
 
-The seed command creates or updates the admin account from the environment variables. No personal portfolio details or mentor acknowledgements are seeded; add these from the admin panel.
+```bash
+git clone https://github.com/YOUR_USERNAME/personal-portfolio.git
+cd personal-portfolio
+```
 
-The API connects to MongoDB before it starts listening on port 5000. For the default local URI, make sure MongoDB Community Server is installed and its service is running. Alternatively, set `MONGODB_URI` in `server/.env` to a reachable hosted MongoDB connection string. If the database is unavailable, the client will start but API requests will fail through Vite's `/api` proxy.
+Install the project dependencies:
 
-## Media uploads
+```bash
+npm install
+npm install --prefix client
+npm install --prefix server
+```
 
-Set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in `server/.env` to enable authenticated image/document uploads. Supported formats are JPEG, PNG, WebP, PDF, and SVG, with an 8 MB size limit. New files are stored in Cloudinary's `portfolio` folder; existing `image` and `raw` assets in that folder remain supported. Public file links are served through the API, which sets inline headers for previews and attachment headers for downloads. Cloudinary accounts may need PDF delivery enabled in their security settings.
+### Environment Setup
 
-## Production
+Create a `.env` file inside the `server` directory.
 
-The deployment configuration keeps the existing MongoDB records and Cloudinary URLs; it does not migrate or re-upload media.
+Add the following environment variables:
 
-### Vercel frontend
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
+ADMIN_EMAIL=your_admin_email
+ADMIN_PASSWORD=your_admin_password
 
-1. Import the repository in Vercel and set the project root to `client`.
-2. Use `npm run build` as the build command and `dist` as the output directory.
-3. Production API requests use the same-origin `/api` path, which `client/vercel.json` proxies to `https://portfolio-tlfq.onrender.com/api`. If your Render service has a different URL, update that rewrite. Do not set `VITE_API_URL` for the production Vercel build; direct cross-site API requests can lose the admin session when browsers block third-party cookies.
-4. The `client/vercel.json` rewrites support API requests and direct navigation to React Router routes such as `/admin/login`.
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+```
 
-### Render API
+Use your own credentials. Do not commit your `.env` file to GitHub.
 
-The root `render.yaml` defines a Render Node web service rooted at `server`, with `/api/health` as its health check. Set these values in Render's environment:
+### Create the Admin Account
 
-- `MONGODB_URI` — reuse the existing hosted database URI if Render can reach it. A local `localhost` MongoDB URI is not reachable by Render; if the current database is local, migrate the database records to a hosted database. This does not require re-uploading Cloudinary assets.
-- `CLIENT_ORIGIN` — exact Vercel origin(s), comma-separated and without trailing slashes.
-- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` — backend-only credentials for the existing Cloudinary account.
-- `JWT_SECRET` — generated by the Render blueprint.
-- `ADMIN_EMAIL` and `ADMIN_PASSWORD` — needed only if you must create/update an admin with `npm run seed:admin --prefix server`.
-- `SESSION_COOKIE_SAME_SITE` — `none` is configured for separate Vercel/Render hostnames. If the frontend and API use custom domains under the same site, `lax` is preferable. Keep HTTPS enabled.
+Run:
 
-The Vercel API proxy keeps admin session requests on the frontend origin, avoiding third-party-cookie blocking between the default `vercel.app` and `onrender.com` domains. Alternatively, use frontend and API custom domains under the same registrable domain (for example, `portfolio.example.com` and `api.example.com`), then set `SESSION_COOKIE_SAME_SITE=lax` and test sign-in in the target browsers.
+```bash
+npm run seed:admin
+```
 
-Do not set Cloudinary credentials as Vercel variables. Rotate any credentials that have been exposed, then enter the replacement only in the backend host's secret environment.
+This creates or updates the administrator account using the credentials in your environment file.
 
-### Verify existing media
+Your personal portfolio information and acknowledgement entries can be added through the admin dashboard.
 
-After deployment, run the checker from the backend environment using the production database and API URL:
+### Run the Application
 
-```sh
+Start the frontend and backend:
+
+```bash
+npm run dev
+```
+
+Open the website:
+
+```text
+http://localhost:5173
+```
+
+The admin login page is available at:
+
+```text
+http://localhost:5173/admin/login
+```
+
+## Media Management
+
+I use Cloudinary to store portfolio images, CVs, certificates and other documents.
+
+The backend handles authenticated uploads, while the frontend displays the stored media.
+
+A few things worth knowing:
+
+- New uploads are stored in the existing Cloudinary `portfolio` folder.
+- Existing Cloudinary assets are retained.
+- JPEG, PNG, WebP, PDF and SVG files are supported.
+- The maximum upload size is 8 MB.
+- Documents can be opened for preview or downloaded separately.
+
+PDF delivery settings may need to be enabled in Cloudinary for browser previews to work correctly.
+
+## Deployment
+
+The application is set up for deployment using Vercel and Render.
+
+### Frontend – Vercel
+
+The React application is deployed from the `client` directory.
+
+Build command:
+
+```bash
+npm run build
+```
+
+Output directory:
+
+```text
+dist
+```
+
+The existing `client/vercel.json` handles API requests and frontend routes.
+
+The API proxy currently points to:
+
+```text
+https://portfolio-tlfq.onrender.com/api
+```
+
+If the backend URL changes, update the rewrite configuration.
+
+### Backend – Render
+
+The Express API is configured for Render using the root `render.yaml` file.
+
+The backend requires the following environment variables:
+
+- `MONGODB_URI`
+- `CLIENT_ORIGIN`
+- `CLOUDINARY_CLOUD_NAME`
+- `CLOUDINARY_API_KEY`
+- `CLOUDINARY_API_SECRET`
+- `JWT_SECRET`
+- `ADMIN_EMAIL`
+- `ADMIN_PASSWORD` (when creating or updating the admin account)
+- `SESSION_COOKIE_SAME_SITE`
+
+Keep all private credentials on the backend. Cloudinary API secrets and database credentials should never be added to frontend environment variables.
+
+The application uses the existing MongoDB records and Cloudinary assets. Deployment does not require uploading the existing media again.
+
+### Checking Existing Media
+
+After deployment, the media checker can be used to verify that existing Cloudinary images and documents are still accessible.
+
+Run:
+
+```bash
 npm run check:media --prefix server -- https://your-api-host.example/api
 ```
 
-It checks each Cloudinary URL stored in MongoDB, verifies direct image delivery, and confirms document preview and download responses have separate inline/attachment behavior. It does not upload, modify, or delete assets.
+The script checks stored media URLs and tests document preview and download responses.
 
-## API overview
+It does not upload, modify or delete existing assets.
 
-- `GET /api/public/portfolio` — published portfolio content
-- `POST /api/contact` — submit a contact message
-- `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout` — admin session
-- `GET /api/admin/dashboard` — content/message counts
-- `/api/admin/:resource` — authenticated content management
-- `/api/admin/messages` — message read/unread and deletion
-- `POST /api/admin/uploads` — authenticated Cloudinary upload
+## API Routes
+
+Some of the main API endpoints include:
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/public/portfolio` | Load published portfolio content |
+| POST | `/api/contact` | Submit a contact message |
+| POST | `/api/auth/login` | Admin login |
+| GET | `/api/auth/me` | Check admin session |
+| POST | `/api/auth/logout` | Admin logout |
+| GET | `/api/admin/dashboard` | Dashboard information |
+| GET/POST | `/api/admin/:resource` | Manage portfolio content |
+| GET | `/api/admin/messages` | Manage contact messages |
+| POST | `/api/admin/uploads` | Upload media to Cloudinary |
+
+## Project Notes
+
+This project is still evolving as I continue improving the design, adding features and preparing it for production.
+
+Feedback and suggestions are welcome.
